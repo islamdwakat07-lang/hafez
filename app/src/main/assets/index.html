@@ -154,6 +154,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 </section>
 <section class="page" id="pmore">
   <div class="box gb set"><h2>العرض</h2><label>عملة العرض<select id="base"><option value="ILS">₪ شيكل</option><option value="USD">$ دولار</option><option value="JOD">د.أ دينار</option><option value="EUR">€ يورو</option></select></label><label class="chk" style="flex-direction:row;color:#fff"><input type="checkbox" id="hidec"> إخفاء الأرقام</label></div>
+  <div class="box gb prc"><h2>أسعار الصرف (كم شيكل للوحدة)</h2><div class="pr" id="mrates"></div><label class="chk" style="flex-direction:row;color:#fff;margin-top:8px"><input type="checkbox" id="rlock"> أسعار صرف يدوية — لا يغيّرها التحديث التلقائي</label></div>
   <div class="box gb"><h2>الأسعار</h2><div class="muted">يجلب سعر الذهب والعملات الرقمية من CoinGecko وأسعار الصرف من ExchangeRate-API. فرق الصائغ لا يتغيّر.</div><button class="gbtn" id="live" style="margin-top:10px">تحديث الأسعار تلقائياً</button><div class="muted" id="livemsg" style="margin-top:8px"></div></div>
   <div class="box gb"><h2>نسخة احتياطية</h2><div class="muted">انسخ بياناتك واحفظها في مكان آمن، والصقها هنا لاسترجاعها على أي جهاز.</div><textarea id="bk" rows="3" style="margin:10px 0;padding:10px;font:13px monospace" placeholder="الصق النسخة هنا للاسترجاع"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkc">نسخ بياناتي</button><button class="btn" id="bkr">استرجاع من النص</button></div><div class="muted" id="bkmsg" style="margin-top:8px"></div></div>
 </section>
@@ -276,11 +277,12 @@ function renderReports(){const T=all().val||1;
  $('rdist').innerHTML=ORDER.map(k=>{const t=tot(k);return `<div style="margin-bottom:10px"><div class="row" style="border:0;padding:0"><span>${CATS[k].t}</span><span class="n">${fmt(t.val)} · ${(t.val/T*100).toFixed(1)}٪</span></div><div class="bar"><i style="width:${(t.val/T*100).toFixed(1)}%;background:${CATS[k].hex}"></i></div></div>`}).join('');
  const its=ORDER.flatMap(k=>S.items[k].map(i=>({k,i,r:calc(k,i)}))).filter(x=>Math.abs(x.r.val-x.r.cost)>=1).sort((a,b)=>Math.abs(b.r.val-b.r.cost)-Math.abs(a.r.val-a.r.cost)).slice(0,6);
  $('rtop').innerHTML=its.length?its.map(x=>`<div class="row"><span>${esc(x.i.name||x.i.sym||CATS[x.k].t)} <span class="muted">· ${CATS[x.k].t}</span></span>${plH(x.r.val,x.r.cost)}</div>`).join(''):'<div class="muted">لا توجد أرباح أو خسائر بعد.</div>';drawHist()}
-function renderMore(){$('base').value=S.base;$('hidec').checked=!!S.hide}
+const rateInputs=()=>['USD','JOD','EUR'].map(c=>`<label>${SYM[c]} ${CURS.find(x=>x[0]===c)[1]}<input type="number" step="any" inputmode="decimal" data-r="${c}" value="${S.rates[c]}"></label>`).join('');
+function renderMore(){$('base').value=S.base;$('hidec').checked=!!S.hide;$('rlock').checked=!!S.rlock;$('mrates').innerHTML=rateInputs()}
 
 function priceBox(k){
  if(k==='gold'){const d=+S.gdiff||0;return `<div class="box gb prc"><h2>سعر الذهب اليوم</h2><div class="pr"><label>غرام عيار 24 العالمي (₪)<input type="number" step="any" inputmode="decimal" data-p="g24" value="${S.g24}"></label><label>فرق الصائغ على الغرام (₪)<input type="number" step="any" inputmode="decimal" data-p="gdiff" value="${d}"></label></div><div class="muted" style="margin:10px 0 4px">سعر الغرام بعد فرق الصائغ:</div><div class="pr">${[24,22,21,18].map(c=>`<label>عيار ${c}<input disabled class="n" value="${(S.g24*c/24+d).toFixed(1)} ₪"></label>`).join('')}</div><div class="muted" style="margin-top:6px">فرق الصائغ تُدخله يدوياً متى تغيّر (ويمكن أن يكون سالباً)، ولا يتغيّر عند التحديث التلقائي.</div></div>`}
- if(k==='cash')return `<div class="box gb prc"><h2>أسعار الصرف (كم شيكل للوحدة)</h2><div class="pr">${['USD','JOD','EUR'].map(c=>`<label>${SYM[c]} ${CURS.find(x=>x[0]===c)[1]}<input type="number" step="any" inputmode="decimal" data-r="${c}" value="${S.rates[c]}"></label>`).join('')}</div></div>`;
+ if(k==='cash')return `<div class="box gb prc"><h2>أسعار الصرف (كم شيكل للوحدة)</h2><div class="pr">${rateInputs()}</div><div class="muted" style="margin-top:6px">${S.rlock?'أسعار يدوية: لا يغيّرها التحديث التلقائي.':'يمكنك تثبيتها كأسعار يدوية من صفحة «المزيد».'}</div></div>`;
  if(k==='crypto'){const syms=[...new Set(S.items.crypto.map(i=>(i.sym||'').toUpperCase()).filter(Boolean))];if(!syms.length)return '';
   return `<div class="box gb prc"><h2>السعر الحالي للعملات ($)</h2><div class="pr">${syms.map(s=>`<label>${esc(s)}<input type="number" step="any" inputmode="decimal" data-c="${esc(s)}" value="${S.cp[s]??''}"></label>`).join('')}</div></div>`}
  return ''}
@@ -340,6 +342,8 @@ $('gear').onclick=()=>go('more');$('rep').onclick=()=>go('reports');
 $('bell').onclick=()=>{const n=notes();$('nts').innerHTML=n.length?n.map(([t,h])=>`<div class="nt"><span>${esc(t)}</span><button class="btn" data-g="${h}">فتح</button></div>`).join(''):'<div class="muted">لا توجد تنبيهات. كل شيء محدّث ✓</div>';$('ov2').classList.add('on')};
 $('nts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('ov2').classList.remove('on');go(b.dataset.g)}});
 $('addb').onclick=()=>openForm(null);
+$('mrates').addEventListener('change',e=>{const t=e.target,v=+t.value;if(t.dataset.r&&v>0){S.rates[t.dataset.r]=v;render();toast('تم حفظ سعر الصرف ✓')}});
+$('rlock').onchange=e=>{S.rlock=e.target.checked;render();toast(S.rlock?'أسعار الصرف يدوية الآن':'أسعار الصرف تتحدّث تلقائياً')};
 $('base').onchange=e=>{S.base=e.target.value;render()};
 $('hidec').onchange=e=>{S.hide=e.target.checked;render()};
 $('eye').onclick=()=>{S.hide=!S.hide;render()};
@@ -348,11 +352,11 @@ $('clr').onclick=()=>{S={...SAMPLE(),demo:false,items:{gold:[],land:[],cash:[],c
 $('bkc').onclick=async()=>{const t=JSON.stringify(S);$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bkmsg').textContent='تم النسخ ✓ احفظه في مكان آمن.'}catch(e){$('bk').select();$('bkmsg').textContent='حدّد النص في المربع وانسخه يدوياً.'}};
 $('bkr').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o.items)throw 0;S=o;S.demo=false;render();$('bkmsg').textContent='تم الاسترجاع ✓'}catch(e){$('bkmsg').textContent='النص غير صالح.'}};
 $('live').onclick=async()=>{$('livemsg').textContent='جارٍ جلب الأسعار…';
- try{const fx=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();const ils=fx.rates.ILS;S.rates={ILS:1,USD:ils,JOD:ils/fx.rates.JOD,EUR:ils/fx.rates.EUR};
+ try{let ils;if(S.rlock)ils=R('USD');else{const fx=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();ils=fx.rates.ILS;S.rates={ILS:1,USD:ils,JOD:ils/fx.rates.JOD,EUR:ils/fx.rates.EUR}}
   const syms=[...new Set(S.items.crypto.map(i=>i.sym))].filter(s=>GECKO[s]);const ids=['pax-gold',...syms.map(s=>GECKO[s])].join(',');
   const cg=await (await fetch('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids='+ids)).json();
   S.g24=+(cg['pax-gold'].usd/31.1035*ils).toFixed(1);syms.forEach(s=>{if(cg[GECKO[s]])S.cp[s]=cg[GECKO[s]].usd});
-  markP();render();$('livemsg').textContent='تم تحديث الذهب والعملات وأسعار الصرف ✓'}
+  markP();render();$('livemsg').textContent=S.rlock?'تم تحديث الذهب والعملات ✓ (أسعار الصرف بقيت يدوية)':'تم تحديث الذهب والعملات وأسعار الصرف ✓'}
  catch(e){$('livemsg').textContent='التحديث التلقائي لا يعمل في هذه المعاينة؛ سيعمل بعد تحويل التطبيق إلى APK. أدخل الأسعار يدوياً من داخل كل قسم.'}};
 const ro1=new ResizeObserver(drawRing);ro1.observe($('dn'));const ro2=new ResizeObserver(()=>{if(pg==='reports')drawHist()});ro2.observe($('hist'));
 addEventListener('hashchange',route);route();
