@@ -1,0 +1,48 @@
+// حافظ — ممتلكاتي بين يديك | Developer: Islam Dweikat (إسلام دويكات) | © 2026
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "ps.islam.hafez"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ps.islam.hafez"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        shared {
+            storeFile file("hafez.keystore")
+            storePassword "hafez2026"
+            keyAlias "hafez"
+            keyPassword "hafez2026"
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.shared }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.11.0"
+}

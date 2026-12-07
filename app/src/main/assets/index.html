@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a11">
+<title>حافظ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: فاخر وهادئ — خزنة عائلية
+   IDEA: لوحة ممتلكات بإطارات ذهبية على أرضية زيتونية داكنة كما في التصميم المعتمد
+   PICTURE: صورة الطبيعة والشعار في الأعلى، ثم بطاقة الإجمالي بحلقة العائد
+   COLOUR and TYPE: أخضر داكن + ذهبي متدرج، Cairo للعناوين والأرقام و Tajawal للنص
+   LAYOUT: عمود هاتف واحد، شبكة 2×2 للأقسام، شريط سفلي ثابت بخمسة أزرار */
+:root{color-scheme:dark;--bg:#071a11;--bg2:#0c2418;--card:#0e2a1c;--card2:#0a1f14;--ink:#fff;--mut:#b6c7bb;--line:rgba(226,182,77,.55);--soft:rgba(255,255,255,.08);--gold:#e2b64d;--gold2:#f7dc8a;--goldd:#a87a22;--up:#45d873;--dn:#ff6f62}
+*{box-sizing:border-box;min-width:0}
+html,body{background:radial-gradient(120% 60% at 50% 0,#0f2e1e,var(--bg) 60%) fixed,var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(min(100vw,560px)*170/852 + 16px)}
+.n{font-family:Cairo,Tajawal,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}.muted{color:var(--mut);font-size:14px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;position:relative}
+.gb{border:1.5px solid var(--line);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.pad{padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.hdr{position:relative}
+.hdr img{display:block;width:100%;height:auto;aspect-ratio:852/298}
+.hdr::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hb{position:absolute;top:11%;width:10.2%;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#24382d,#0c1712);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.5);z-index:2}
+.hb svg{width:52%;height:52%}
+.hb.bell{left:5.6%}.hb.gear{left:20.3%}
+.badge{position:absolute;top:-6%;right:-8%;min-width:42%;aspect-ratio:1;border-radius:50%;background:#e53935;color:#fff;font:700 clamp(10px,2.4vw,14px)/1 Cairo;display:grid;place-items:center;border:2px solid #0c1712}
+.slim{display:none;position:sticky;top:0;z-index:5;background:linear-gradient(#0d2a1c,#0a2015);border-bottom:1px solid var(--line);padding:8px 12px;align-items:center;gap:10px}
+.slim h1{flex:1;margin:0;font:800 20px Cairo}
+.slim .lg{font:800 22px Cairo;background:linear-gradient(var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}
+.ib svg{width:22px;height:22px}
+</style>
+<header class="hdr" id="hdr">
+  <img src="hdr.jpg" alt="حافظ — ممتلكاتي بين يديك" width="852" height="298">
+  <button class="hb bell" id="bell" aria-label="التنبيهات"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg><span class="badge" id="bdg" hidden></span></button>
+  <button class="hb gear" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm9 4.6v-2.2l-2.4-.5a7 7 0 00-.7-1.7l1.4-2-1.6-1.6-2 1.4a7 7 0 00-1.7-.7L13.1 3h-2.2l-.5 2.4a7 7 0 00-1.7.7l-2-1.4-1.6 1.6 1.4 2a7 7 0 00-.7 1.7L3 10.9v2.2l2.4.5c.2.6.4 1.2.7 1.7l-1.4 2 1.6 1.6 2-1.4c.5.3 1.1.5 1.7.7l.5 2.4h2.2l.5-2.4c.6-.2 1.2-.4 1.7-.7l2 1.4 1.6-1.6-1.4-2c.3-.5.5-1.1.7-1.7z"/></svg></button>
+</header>
+<div class="slim" id="slim"><button class="ib" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="st"></h1><span class="lg">حافظ</span></div>
+
+<style>
+.tc{margin:-6px 14px 0;border-radius:26px;background:linear-gradient(160deg,#103222,#0a1f14 70%);padding:16px;position:relative;z-index:1}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) 38%;gap:12px;align-items:center}
+.tg .info{border-inline-end:1px solid rgba(226,182,77,.35);padding-inline-end:12px}
+.tt{display:flex;align-items:center;gap:8px;font:700 18px Cairo;white-space:nowrap}
+.tt svg{width:30px;height:30px;flex:none}
+.tt .eye{position:absolute;top:10px;left:10px;width:34px;height:34px;min-height:0;padding:0;z-index:2;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:16px}
+.big{font:800 clamp(28px,8vw,40px)/1.15 Cairo;margin:6px 0 2px;text-align:start}
+.tpl{font:700 17px Cairo}
+.cap{border-top:1px solid rgba(226,182,77,.3);margin-top:10px;padding-top:8px;font-size:15px}
+.ring{position:relative;aspect-ratio:1;width:100%}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.rl{text-align:center;font:700 15px Cairo;margin-top:4px}
+.leg{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px 10px;border-top:1px solid rgba(226,182,77,.3);margin-top:12px;padding-top:10px;font-size:14px}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:50%;flex:none}
+@media(max-width:380px){.tg{grid-template-columns:minmax(0,1fr) 34%}.tt{font-size:16px}}
+</style>
+<section id="home">
+<div class="tc gb">
+  <div class="tg">
+    <div class="info">
+      <div class="tt"><img src="i_layers.png" alt="" style="width:30px;height:33px">إجمالي ممتلكاتي<button class="eye" id="eye" aria-label="إخفاء الأرقام">👁</button></div>
+      <div class="big n" id="tot">—</div>
+      <div class="tpl" id="totpl"></div>
+      <div class="cap">رأس المال المدفوع: <b class="n" id="cost"></b></div>
+    </div>
+    <div><div class="ring"><svg id="dn"></svg></div><div class="rl">نسبة العائد</div></div>
+  </div>
+  <div class="leg" id="leg"></div>
+</div>
+<div class="pad" id="demo" hidden><div style="margin-top:12px;border-radius:16px;padding:10px 12px;background:rgba(226,182,77,.12);border:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px"><span>هذه بيانات تجريبية للتعرّف على التطبيق.</span><button id="clr" style="color:var(--gold2);font-weight:700">امسحها وابدأ ببياناتي</button></div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px}
+.cat{position:relative;overflow:hidden;border-radius:22px;min-height:178px;padding:12px;text-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:linear-gradient(170deg,#12301f,#0a1d13)}
+.cat .ph{position:absolute;inset-block-start:0;inset-inline-end:0;width:78%;height:72%;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent),linear-gradient(to left,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 45%,transparent),linear-gradient(to left,#000 55%,transparent);mask-composite:intersect;opacity:.95}
+.cat .ci{position:absolute;top:8px;inset-inline-start:8px;width:58px;height:58px;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.cat .ci img,.ast .ci img,.empty .ci img{width:100%;height:100%;display:block}
+.cat b{font:800 19px/1.3 Cairo;position:relative;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.cat .v{font:800 21px Cairo;position:relative}
+.cat .s{font-size:13px;position:relative;color:var(--mut);padding-inline-end:44px;min-height:22px}
+.cat .s .n{font-size:14px;font-weight:700}
+.cat .ar{position:absolute;bottom:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.cat .ar svg{width:16px;height:16px}
+.cat:active{transform:scale(.98)}
+/*ban*/
+.ban{display:block;margin:4px 14px 10px;padding:0;width:calc(100% - 28px);border-radius:26px;overflow:hidden}.ban img{display:block;width:100%;height:auto;aspect-ratio:816/140}
+@media(max-width:380px){.cat b{font-size:16px}.cat .v{font-size:18px}.cat .ci{width:48px;height:48px}}
+</style>
+<div class="grid" id="cats"></div>
+<button class="ban" id="rep" aria-label="عرض التقارير"><img src="ban.jpg" alt="مستقبل استثمارك يبدأ من هنا — عرض التقارير"></button>
+</section>
+
+<style>
+.page{display:none;padding:14px}
+.box{border-radius:22px;background:linear-gradient(160deg,#103222,#0a1f14 75%);padding:16px;margin-bottom:12px}
+.box h2{margin:0 0 8px;font:800 19px Cairo;color:var(--gold2)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(226,182,77,.25)}
+.row:last-child{border:0}
+.btn{border-radius:14px;padding:0 16px;background:var(--soft);border:1px solid rgba(255,255,255,.14);font-weight:700}
+.gbtn{border-radius:14px;padding:0 18px;background:linear-gradient(#f3cf6e,#c99632);color:#1d1606;font:800 16px Cairo}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:22px;height:22px;accent-color:#e2b64d}
+.fig{position:relative;height:180px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sum div{border-radius:16px;padding:10px;background:linear-gradient(160deg,#103222,#0a1f14)}
+.sum b{display:block;font:800 17px Cairo}
+.item{border-radius:18px;padding:14px;margin-bottom:10px;background:linear-gradient(160deg,#10301f,#0a1d13);border:1px solid rgba(226,182,77,.35);border-inline-start:5px solid var(--c)}
+.item .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item h3{margin:0;font:700 18px Cairo}
+.item .meta{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.item .nums{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.item .act{display:flex;gap:8px;margin-top:10px}.item .act button{min-height:40px;font-size:15px}
+.prc .pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
+.prc label,.set label{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.prc input,.set select,textarea{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(226,182,77,.35);background:#06140d;padding:0 10px;color:#fff}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px}
+.zk{font:800 34px Cairo;color:var(--gold2)}
+.ast{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px;border-radius:18px;margin-bottom:10px;background:linear-gradient(160deg,#10301f,#0a1d13)}
+.ast .ci{width:54px;height:54px;flex:none}
+.ast div{flex:1}
+</style>
+<section class="page" id="pcat">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="gbtn" id="addb">+ إضافة</button></div>
+  <div class="sum" id="vsum"></div><div id="vprice"></div><div id="vlist"></div>
+</section>
+<section class="page" id="passets"><div id="alist"></div></section>
+<section class="page" id="pzakat">
+  <div class="box gb"><h2>زكاة ممتلكاتك</h2><div class="muted" id="zkinfo"></div><div class="zk n" id="zk">—</div><div class="muted" id="zkst"></div></div>
+  <div class="box gb"><h2>تفاصيل المال الخاضع للزكاة</h2><div id="zrows"></div><label class="chk"><input type="checkbox" id="zkorn"> احتساب ذهب الزينة ضمن الزكاة</label></div>
+  <div class="box gb"><h2>ملاحظات</h2><div class="muted">حساب تقريبي: النصاب 85 غرام ذهب عيار 24 على السعر العالمي، والنسبة 2.5٪ بعد مرور الحول. الأراضي تدخل فقط إذا كانت للتجارة. للحالات الخاصة اسأل أهل العلم.</div></div>
+</section>
+<section class="page" id="pplaces"><div id="plist"></div></section>
+<section class="page" id="preports">
+  <div class="box gb"><h2>نموّ ثروتك</h2><div class="fig"><svg id="hist"></svg></div><div class="muted" id="histinfo"></div></div>
+  <div class="box gb"><h2>توزيع ممتلكاتك</h2><div id="rdist"></div></div>
+  <div class="box gb"><h2>أكبر الأرباح والخسائر</h2><div id="rtop"></div></div>
+</section>
+<section class="page" id="pmore">
+  <div class="box gb set"><h2>العرض</h2><label>عملة العرض<select id="base"><option value="ILS">₪ شيكل</option><option value="USD">$ دولار</option><option value="JOD">د.أ دينار</option><option value="EUR">€ يورو</option></select></label><label class="chk" style="flex-direction:row;color:#fff"><input type="checkbox" id="hidec"> إخفاء الأرقام</label></div>
+  <div class="box gb"><h2>الأسعار</h2><div class="muted">يجلب سعر الذهب والعملات الرقمية من CoinGecko وأسعار الصرف من ExchangeRate-API. فرق الصائغ لا يتغيّر.</div><button class="gbtn" id="live" style="margin-top:10px">تحديث الأسعار تلقائياً</button><div class="muted" id="livemsg" style="margin-top:8px"></div></div>
+  <div class="box gb"><h2>نسخة احتياطية</h2><div class="muted">انسخ بياناتك واحفظها في مكان آمن، والصقها هنا لاسترجاعها على أي جهاز.</div><textarea id="bk" rows="3" style="margin:10px 0;padding:10px;font:13px monospace" placeholder="الصق النسخة هنا للاسترجاع"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkc">نسخ بياناتي</button><button class="btn" id="bkr">استرجاع من النص</button></div><div class="muted" id="bkmsg" style="margin-top:8px"></div></div>
+</section>
+
+<style>
+.nav{position:fixed;bottom:0;inset-inline:0;margin:auto;max-width:560px;z-index:6;aspect-ratio:852/170;background:url(nav.jpg) center/100% 100% no-repeat;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{position:absolute;top:8%;height:88%;min-height:0;padding:0;border-radius:22px}
+.nav button::after{content:"";position:absolute;bottom:0;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:var(--gold2);opacity:0}
+.nav button.on::after{opacity:1}.nav button.z::after{background:#1d1606}
+</style>
+<nav class="nav" id="nav">
+  <button data-go="" class="on" style="left:80%;width:20%" aria-label="الرئيسية"></button>
+  <button data-go="assets" style="left:61%;width:18.5%" aria-label="الأصول"></button>
+  <button data-go="zakat" class="z" style="left:40.3%;width:19.5%" aria-label="الزكاة"></button>
+  <button data-go="places" style="left:21%;width:19%" aria-label="المواقع"></button>
+  <button data-go="more" style="left:0;width:20.5%" aria-label="المزيد"></button>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:linear-gradient(#10301f,#091a11);border:1.5px solid var(--line);border-bottom:0;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 24px}
+.sheet h2{margin:0 0 10px;font:800 20px Cairo;color:var(--gold2)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.f .w{grid-column:1/-1}
+.f input,.f select{min-height:46px;border-radius:12px;border:1px solid rgba(226,182,77,.35);background:#06140d;padding:0 12px;color:#fff}
+.f .chk{flex-direction:row;color:#fff}
+.sb{display:flex;gap:10px;margin-top:16px}.sb button{flex:1}
+.toast{position:fixed;bottom:140px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#f3cf6e;color:#1d1606;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+.nt{padding:10px 0;border-bottom:1px dashed rgba(226,182,77,.25);display:flex;gap:10px;align-items:center;justify-content:space-between}
+</style>
+<div class="ov" id="ov"><form class="sheet" id="fm"><h2 id="ft"></h2><div class="f" id="ff"></div><div class="sb"><button type="submit" class="gbtn">حفظ</button><button type="button" class="btn" id="cn">إلغاء</button></div></form></div>
+<div class="ov" id="ov2"><div class="sheet"><h2>التنبيهات</h2><div id="nts"></div><div class="sb"><button class="btn" id="cn2">إغلاق</button></div></div></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM={ILS:'₪',USD:'$',JOD:'د.أ',EUR:'€'};
+const CURS=[['ILS','شيكل'],['USD','دولار'],['JOD','دينار'],['EUR','يورو']];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ARW='<svg viewBox="0 0 16 16" fill="none" stroke="#e2b64d" stroke-width="2.4" stroke-linecap="round"><path d="M10 3L5 8l5 5"/></svg>';
+const ICONS={land:'<img src="i_land.png" alt="">',gold:'<img src="i_gold.png" alt="">',cash:'<img src="i_cash.png" alt="">',crypto:'<img src="i_crypto.png" alt="">'};
+const CIBG={land:'transparent',gold:'transparent',cash:'transparent',crypto:'transparent'};
+const CATS={
+land:{t:'الأراضي والعقارات',hex:'#45c46a',f:[['name','اسم الأرض / العقار','text','w'],['loc','البلد/الموقع','text'],['area','المساحة (م²)','num'],['hawd','الحوض','text'],['parcel','القطعة','text'],['buy','سعر الشراء','num'],['now','قيمتها اليوم (تقديرك)','num'],['cur','العملة','sel',null,CURS],['date','تاريخ الشراء','date'],['trade','للتجارة (تدخل في الزكاة)','chk','w'],['note','ملاحظة','text','w']]},
+gold:{t:'الذهب',hex:'#f0b93a',f:[['name','الوصف (أساور، ليرة، سبيكة…)','text','w'],['karat','العيار','sel',null,[['24','24'],['22','22'],['21','21'],['18','18']]],['grams','الوزن (غرام)','num'],['buy','السعر الذي دفعته','num'],['cur','العملة','sel',null,CURS],['date','تاريخ الشراء','date'],['orn','للزينة (يُلبس)','chk'],['note','ملاحظة','text','w']]},
+cash:{t:'الكاش والسيولة',hex:'#9a6bff',f:[['name','أين هو؟ (البيت، البنك…)','text','w'],['amount','المبلغ','num'],['cur','العملة','sel',null,CURS],['brate','سعر الصرف عند الشراء بالشيكل (اختياري)','num','w'],['note','ملاحظة','text','w']]},
+crypto:{t:'العملات الرقمية',hex:'#2f7bf0',f:[['sym','رمز العملة (BTC, ETH…)','text'],['amount','الكمية','num'],['bp','سعر الشراء للوحدة ($)','num'],['date','تاريخ الشراء','date'],['note','ملاحظة','text','w']]}};
+const ORDER=['land','gold','cash','crypto'];
+const GECKO={BTC:'bitcoin',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',XRP:'ripple',ADA:'cardano',DOGE:'dogecoin',USDT:'tether',TON:'the-open-network',TRX:'tron',AVAX:'avalanche-2',DOT:'polkadot',LTC:'litecoin',SHIB:'shiba-inu',LINK:'chainlink'};
+const PAGES={assets:'الأصول',zakat:'الزكاة',places:'المواقع',reports:'التقارير',more:'المزيد'};
+
+const SAMPLE=()=>({demo:true,base:'ILS',hide:false,zkorn:true,rates:{ILS:1,USD:3.7,JOD:5.2,EUR:4},g24:420,cp:{BTC:95000,ETH:3400},hist:[],
+items:{gold:[{id:uid(),name:'أساور',karat:'21',grams:40,buy:12000,cur:'ILS',date:'2023-05-10',orn:true},{id:uid(),name:'ليرات رشادي',karat:'22',grams:21.6,buy:1500,cur:'JOD',date:'2022-01-15',orn:false}],
+land:[{id:uid(),name:'أرض الزيتون',loc:'عصيرة الشمالية',area:1000,hawd:'7',parcel:'45',buy:30000,now:40000,cur:'JOD',date:'2019-03-01',trade:false}],
+cash:[{id:uid(),name:'البيت',amount:5000,cur:'ILS'},{id:uid(),name:'البنك',amount:2000,cur:'USD',brate:3.85}],
+crypto:[{id:uid(),sym:'BTC',amount:0.02,bp:60000,date:'2024-08-01'},{id:uid(),sym:'ETH',amount:0.5,bp:3800,date:'2024-12-01'}]}});
+let S;
+try{S=JSON.parse(localStorage.getItem('hafez_v1'))}catch(e){}
+if(!S||!S.items)S=SAMPLE();
+const save=()=>{try{localStorage.setItem('hafez_v1',JSON.stringify(S))}catch(e){}};
+const R=c=>+S.rates[c]||1;
+const calc=(k,it)=>{let cost=0,val=0;
+ if(k==='gold'){cost=+it.buy*R(it.cur);val=+it.grams*((+it.karat/24)*S.g24+(+S.gdiff||0))}
+ if(k==='land'){cost=+it.buy*R(it.cur);val=(+it.now||+it.buy)*R(it.cur)}
+ if(k==='cash'){val=+it.amount*R(it.cur);cost=+it.brate?+it.amount*+it.brate:val}
+ if(k==='crypto'){const p=+S.cp[(it.sym||'').toUpperCase()]||+it.bp;cost=+it.amount*+it.bp*R('USD');val=+it.amount*p*R('USD')}
+ return{cost:cost||0,val:val||0}};
+const tot=k=>S.items[k].reduce((a,it)=>{const r=calc(k,it);a.cost+=r.cost;a.val+=r.val;return a},{cost:0,val:0});
+const all=()=>ORDER.reduce((a,k)=>{const t=tot(k);a.cost+=t.cost;a.val+=t.val;return a},{cost:0,val:0});
+const fmt=(ils,cur=S.base)=>S.hide?'••••':SYM[cur]+' '+Math.round(ils/R(cur)).toLocaleString('en-US');
+const fmtN=(v,d=2)=>S.hide?'••':(+v).toLocaleString('en-US',{maximumFractionDigits:d});
+const pct=(val,cost)=>cost?(val-cost)/cost*100:0;
+const plH=(val,cost)=>{const d=val-cost;if(Math.abs(d)<1)return '<span>بدون ربح أو خسارة</span>';return `<span class="n ${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))} (${S.hide?'••':Math.abs(pct(val,cost)).toFixed(1)}٪)</span>`};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)};
+const markP=()=>{S.pupd=today()};
+
+function drawRing(){const s=$('dn'),W=s.clientWidth;if(!W)return;const r=W/2-6,c=W/2,sw=Math.max(10,r*.17),rr=r-sw/2;
+ const parts=ORDER.map(k=>({k,v:tot(k).val})),sum=parts.reduce((a,p)=>a+p.v,0),T=all();let a=-Math.PI/2,h=`<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="${sw}"/>`;
+ if(sum)parts.forEach(p=>{if(!p.v)return;const f=p.v/sum;if(f>.999){h+=`<circle cx="${c}" cy="${c}" r="${rr}" fill="none" stroke="${CATS[p.k].hex}" stroke-width="${sw}"/>`;return}
+  const e=a+f*Math.PI*2-0.03;h+=`<path d="M${c+rr*Math.cos(a)} ${c+rr*Math.sin(a)}A${rr} ${rr} 0 ${f>.5?1:0} 1 ${c+rr*Math.cos(e)} ${c+rr*Math.sin(e)}" fill="none" stroke="${CATS[p.k].hex}" stroke-width="${sw}" stroke-linecap="butt"/>`;a+=f*Math.PI*2});
+ const p=pct(T.val,T.cost),col=p>=0?'#45d873':'#ff6f62',ic=r*.42;
+ h+=`<image href="i_chart.png" x="${c-r*.32}" y="${c-r*.62}" width="${r*.64}" height="${r*.6}"/>`;
+ h+=`<text x="${c}" y="${c+r*.42}" text-anchor="middle" fill="${col}" font-family="Cairo" font-weight="800" font-size="${Math.round(r*.36)}">${S.hide?'••':(p>=0?'':'-')+Math.abs(p).toFixed(1)+'%'}</text>`;
+ s.innerHTML=h}
+function drawHist(){const s=$('hist'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const h=S.hist.slice(-60);
+ if(h.length<2){s.innerHTML='';$('histinfo').textContent='سيظهر هنا خط نمو ثروتك يوماً بعد يوم كلما فتحت التطبيق.';return}
+ const vs=h.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=mx-mn||1,pd=10;
+ const pts=h.map((p,i)=>[pd+i*(W-2*pd)/(h.length-1),H-pd-(p.v-mn)/rg*(H-2*pd-16)]);
+ const line=pts.map(p=>p.join(',')).join(' '),col=vs.at(-1)>=vs[0]?'#45d873':'#ff6f62';
+ s.innerHTML=`<polygon points="${pd},${H-pd} ${line} ${W-pd},${H-pd}" fill="${col}" opacity=".14"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4" fill="${col}"/>`;
+ $('histinfo').innerHTML=`من ${esc(h[0].d)} حتى اليوم: ${plH(vs.at(-1),vs[0])}`}
+function snap(){const T=all(),d=today();if(T.val>0){const l=S.hist.at(-1);if(l&&l.d===d)l.v=Math.round(T.val);else S.hist.push({d,v:Math.round(T.val)});if(S.hist.length>400)S.hist=S.hist.slice(-400)}}
+function notes(){const n=[];if(S.demo)n.push(['البيانات الحالية تجريبية — امسحها وأدخل ممتلكاتك.','more']);
+ if(S.pupd!==today())n.push(['لم تحدّث أسعار الذهب والعملات اليوم.','more']);
+ S.items.land.filter(i=>!+i.now).forEach(i=>n.push([`أدخل قيمة «${i.name||'أرض'}» اليوم لمعرفة ربحك.`,'land']));
+ return n}
+
+function renderHome(){const T=all();
+ $('tot').textContent=fmt(T.val);$('totpl').innerHTML=plH(T.val,T.cost);$('cost').textContent=fmt(T.cost);
+ $('leg').innerHTML=ORDER.map(k=>`<span><i style="background:${CATS[k].hex}"></i>${CATS[k].t}</span>`).join('');
+ $('cats').innerHTML=ORDER.map(k=>{const t=tot(k),n=S.items[k].length;return `<button class="cat gb" data-k="${k}"><img class="ph" src="${k}.jpg" alt=""><span class="ci" style="background:${CIBG[k]}">${ICONS[k]}</span><b>${CATS[k].t}</b><span class="v n">${fmt(t.val)}</span><span class="s">${n?plH(t.val,t.cost):'اضغط لإضافة أصل جديد'}</span><span class="ar">${ARW}</span></button>`}).join('');
+ $('demo').hidden=!S.demo;$('eye').textContent=S.hide?'🙈':'👁';drawRing()}
+function renderZakat(){const gi=S.items.gold.filter(i=>S.zkorn||!i.orn);const g=gi.reduce((a,i)=>a+calc('gold',i).val,0),c=tot('cash').val,cr=tot('crypto').val,l=S.items.land.filter(i=>i.trade).reduce((a,i)=>a+calc('land',i).val,0),z=g+c+cr+l,nis=85*S.g24;
+ $('zkorn').checked=!!S.zkorn;
+ $('zkinfo').innerHTML=`المال الخاضع للزكاة: <span class="n">${fmt(z)}</span> — النصاب: <span class="n">${fmt(nis)}</span>`;
+ $('zk').textContent=z>=nis?fmt(z*0.025):'لم يبلغ النصاب';$('zkst').textContent=z>=nis?'مقدار الزكاة (2.5٪)':'لا زكاة عليك حالياً';
+ $('zrows').innerHTML=[['الذهب'+(S.zkorn?'':' (بدون الزينة)'),g],['الكاش والسيولة',c],['العملات الرقمية',cr],['أراضٍ للتجارة',l]].map(([a,v])=>`<div class="row"><span>${a}</span><b class="n">${fmt(v)}</b></div>`).join('')}
+function renderAssets(){const T=all().val||1;$('alist').innerHTML=ORDER.map(k=>{const t=tot(k);return `<button class="ast gb" data-k="${k}"><span class="ci" style="background:${CIBG[k]}">${ICONS[k]}</span><div><b style="font:800 17px Cairo">${CATS[k].t}</b> <span class="muted">(${S.items[k].length})</span><div class="n" style="font:800 18px Cairo">${fmt(t.val)}</div><div style="font-size:14px">${S.items[k].length?plH(t.val,t.cost):''}</div><div class="bar"><i style="width:${(t.val/T*100).toFixed(1)}%;background:${CATS[k].hex}"></i></div></div>${ARW}</button>`}).join('')}
+function renderPlaces(){const L=S.items.land;if(!L.length){$('plist').innerHTML=`<div class="empty">لا توجد أراضٍ بعد.<br><button class="gbtn" data-k="land" style="margin-top:12px">إضافة أرض</button></div>`;return}
+ const g={};L.forEach(i=>(g[i.loc||'بدون موقع']??=[]).push(i));
+ $('plist').innerHTML=Object.entries(g).map(([loc,arr])=>`<div class="box gb"><h2>📍 ${esc(loc)}</h2>${arr.map(i=>{const r=calc('land',i);return `<div class="row"><span><b>${esc(i.name||'أرض')}</b><br><span class="muted">${[i.hawd&&'حوض '+esc(i.hawd),i.parcel&&'قطعة '+esc(i.parcel),i.area&&fmtN(i.area,0)+' م²'].filter(Boolean).join(' · ')}</span></span><span style="text-align:end"><b class="n">${fmt(r.val)}</b><br>${plH(r.val,r.cost)}</span></div>`}).join('')}<button class="btn" data-k="land" style="margin-top:8px">فتح الأراضي والعقارات</button></div>`).join('')}
+function renderReports(){const T=all().val||1;
+ $('rdist').innerHTML=ORDER.map(k=>{const t=tot(k);return `<div style="margin-bottom:10px"><div class="row" style="border:0;padding:0"><span>${CATS[k].t}</span><span class="n">${fmt(t.val)} · ${(t.val/T*100).toFixed(1)}٪</span></div><div class="bar"><i style="width:${(t.val/T*100).toFixed(1)}%;background:${CATS[k].hex}"></i></div></div>`}).join('');
+ const its=ORDER.flatMap(k=>S.items[k].map(i=>({k,i,r:calc(k,i)}))).filter(x=>Math.abs(x.r.val-x.r.cost)>=1).sort((a,b)=>Math.abs(b.r.val-b.r.cost)-Math.abs(a.r.val-a.r.cost)).slice(0,6);
+ $('rtop').innerHTML=its.length?its.map(x=>`<div class="row"><span>${esc(x.i.name||x.i.sym||CATS[x.k].t)} <span class="muted">· ${CATS[x.k].t}</span></span>${plH(x.r.val,x.r.cost)}</div>`).join(''):'<div class="muted">لا توجد أرباح أو خسائر بعد.</div>';drawHist()}
+function renderMore(){$('base').value=S.base;$('hidec').checked=!!S.hide}
+
+function priceBox(k){
+ if(k==='gold'){const d=+S.gdiff||0;return `<div class="box gb prc"><h2>سعر الذهب اليوم</h2><div class="pr"><label>غرام عيار 24 العالمي (₪)<input type="number" step="any" inputmode="decimal" data-p="g24" value="${S.g24}"></label><label>فرق الصائغ على الغرام (₪)<input type="number" step="any" inputmode="decimal" data-p="gdiff" value="${d}"></label></div><div class="muted" style="margin:10px 0 4px">سعر الغرام بعد فرق الصائغ:</div><div class="pr">${[24,22,21,18].map(c=>`<label>عيار ${c}<input disabled class="n" value="${(S.g24*c/24+d).toFixed(1)} ₪"></label>`).join('')}</div><div class="muted" style="margin-top:6px">فرق الصائغ تُدخله يدوياً متى تغيّر (ويمكن أن يكون سالباً)، ولا يتغيّر عند التحديث التلقائي.</div></div>`}
+ if(k==='cash')return `<div class="box gb prc"><h2>أسعار الصرف (كم شيكل للوحدة)</h2><div class="pr">${['USD','JOD','EUR'].map(c=>`<label>${SYM[c]} ${CURS.find(x=>x[0]===c)[1]}<input type="number" step="any" inputmode="decimal" data-r="${c}" value="${S.rates[c]}"></label>`).join('')}</div></div>`;
+ if(k==='crypto'){const syms=[...new Set(S.items.crypto.map(i=>(i.sym||'').toUpperCase()).filter(Boolean))];if(!syms.length)return '';
+  return `<div class="box gb prc"><h2>السعر الحالي للعملات ($)</h2><div class="pr">${syms.map(s=>`<label>${esc(s)}<input type="number" step="any" inputmode="decimal" data-c="${esc(s)}" value="${S.cp[s]??''}"></label>`).join('')}</div></div>`}
+ return ''}
+function itemHTML(k,it){const r=calc(k,it);let title,meta=[],nums=[];
+ if(k==='gold'){title=it.name||'ذهب';meta=[`عيار ${it.karat}`,`${fmtN(it.grams)} غرام`,it.orn?'للزينة':'ادخار'];nums=[`دفعت: <span class="n">${fmtN(it.buy,0)} ${SYM[it.cur]}</span>`,`سعر الغرام عليك: <span class="n">${S.hide?'••':(+it.buy*R(it.cur)/it.grams).toFixed(1)} ₪</span>`]}
+ if(k==='land'){title=it.name||'أرض';meta=[it.loc,it.area&&`${fmtN(it.area,0)} م² (${fmtN(it.area/1000,3)} دونم)`,it.hawd&&`حوض ${it.hawd}`,it.parcel&&`قطعة ${it.parcel}`,it.trade&&'للتجارة'];nums=[`اشتريت: <span class="n">${fmtN(it.buy,0)} ${SYM[it.cur]}</span>`,`اليوم: <span class="n">${fmtN(it.now||it.buy,0)} ${SYM[it.cur]}</span>`,it.area&&`سعر المتر اليوم: <span class="n">${S.hide?'••':Math.round(r.val/it.area)} ₪</span>`]}
+ if(k==='cash'){title=it.name||'كاش';meta=[`${fmtN(it.amount,0)} ${SYM[it.cur]}`];if(+it.brate)nums=[`صرفته على ${it.brate} ₪ واليوم ${R(it.cur)} ₪`]}
+ if(k==='crypto'){const s=(it.sym||'').toUpperCase(),p=+S.cp[s]||+it.bp;title=s;meta=[`الكمية ${fmtN(it.amount,8)}`];nums=[`شراء: <span class="n">$${fmtN(it.bp)}</span>`,`الآن: <span class="n">$${fmtN(p)}</span>`]}
+ if(it.date)meta.push(it.date);
+ return `<div class="item" style="--c:${CATS[k].hex}"><div class="t"><h3>${esc(title)}</h3><span class="n" style="font:800 18px Cairo">${fmt(r.val)}</span></div><div class="meta">${meta.filter(Boolean).map(esc).join(' · ')}</div><div class="nums">${nums.filter(Boolean).join('')}${k!=='cash'||+it.brate?plH(r.val,r.cost):''}</div>${it.note?`<div class="muted" style="margin-top:6px">${esc(it.note)}</div>`:''}<div class="act"><button class="btn" data-e="${esc(it.id)}">تعديل</button><button class="btn" data-d="${esc(it.id)}">حذف</button></div></div>`}
+let cur=null,pg='';
+function renderCat(){const k=cur,t=tot(k);
+ $('vsum').innerHTML=`<div class="gb"><span class="muted">القيمة الآن</span><b class="n">${fmt(t.val)}</b></div><div class="gb"><span class="muted">دفعت</span><b class="n">${fmt(t.cost)}</b></div><div class="gb"><span class="muted">النتيجة</span><b>${plH(t.val,t.cost)}</b></div>`;
+ $('vprice').innerHTML=priceBox(k);const L=S.items[k];
+ $('vlist').innerHTML=L.length?L.slice().sort((a,b)=>calc(k,b).val-calc(k,a).val).map(it=>itemHTML(k,it)).join(''):`<div class="empty"><span class="ci" style="display:inline-grid;width:70px;height:70px;border-radius:50%;place-items:center;">${ICONS[k]}</span><p>لا يوجد شيء بعد. اضغط «+ إضافة».</p></div>`}
+function render(){snap();save();
+ if(cur)renderCat();else if(pg==='zakat')renderZakat();else if(pg==='assets')renderAssets();else if(pg==='places')renderPlaces();else if(pg==='reports')renderReports();else if(pg==='more')renderMore();else renderHome();
+ const n=notes().length;$('bdg').hidden=!n;$('bdg').textContent=n}
+function route(){const h=location.hash.slice(1);cur=CATS[h]?h:null;pg=cur?'cat':(PAGES[h]?h:'');
+ const home=!pg;$('home').style.display=home?'block':'none';$('hdr').style.display=home?'block':'none';$('slim').style.display=home?'none':'flex';
+ for(const id of ['pcat','passets','pzakat','pplaces','preports','pmore'])$(id).style.display='none';
+ if(pg)$('p'+(cur?'cat':pg)).style.display='block';
+ $('st').textContent=cur?CATS[cur].t:(PAGES[pg]||'');
+ const navk=cur?'assets':pg==='reports'?'':pg;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navk));
+ render();scrollTo(0,0)}
+const go=h=>{if(h)location.hash=h;else{history.replaceState(null,'',location.pathname+location.search);route()}};
+
+let editId=null;
+function openForm(id){const k=cur,it=id?S.items[k].find(x=>x.id===id):{cur:k==='land'?'JOD':'ILS',karat:'21',date:today()};editId=id;
+ $('ft').textContent=(id?'تعديل — ':'إضافة إلى ')+CATS[k].t;
+ $('ff').innerHTML=CATS[k].f.map(([n,l,ty,w,opts])=>{const v=it[n]??'';
+  if(ty==='sel')return `<label class="${w||''}">${l}<select name="${n}">${opts.map(o=>`<option value="${o[0]}"${String(v)===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+  if(ty==='chk')return `<label class="chk w"><input type="checkbox" name="${n}"${v?' checked':''}> ${l}</label>`;
+  return `<label class="${w||''}">${l}<input name="${n}" type="${ty==='num'?'number':ty}" ${ty==='num'?'step="any" inputmode="decimal"':''} value="${esc(v)}"></label>`}).join('');
+ $('ov').classList.add('on');setTimeout(()=>$('ff').querySelector('input')?.focus(),50)}
+$('fm').addEventListener('submit',e=>{e.preventDefault();const k=cur,o={id:editId||uid()};
+ CATS[k].f.forEach(([n,,ty])=>{const el=$('fm').elements[n];o[n]=ty==='chk'?el.checked:ty==='num'?(el.value===''?'':+el.value):el.value.trim()});
+ if(k==='crypto')o.sym=o.sym.toUpperCase();
+ const req={gold:['grams'],land:['buy'],cash:['amount'],crypto:['sym','amount','bp']}[k];
+ if(req.some(r=>o[r]===''||o[r]===undefined)){toast('أكمل الحقول الأساسية');return}
+ const L=S.items[k],i=L.findIndex(x=>x.id===o.id);i>=0?L[i]=o:L.push(o);
+ $('ov').classList.remove('on');render();toast('تم الحفظ ✓')});
+$('cn').onclick=()=>$('ov').classList.remove('on');
+for(const o of ['ov','ov2'])$(o).onclick=e=>{if(e.target.id===o)$(o).classList.remove('on')};
+$('cn2').onclick=()=>$('ov2').classList.remove('on');
+$('vlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e)openForm(b.dataset.e);
+ if(b.dataset.d){const L=S.items[cur],i=L.findIndex(x=>x.id===b.dataset.d);
+  if(b.dataset.sure){L.splice(i,1);render();toast('تم الحذف')}else{b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';b.style.color='var(--dn)'}}});
+$('vprice').addEventListener('change',e=>{const t=e.target,v=+t.value;
+ if(t.dataset.p==='gdiff'){S.gdiff=isFinite(v)?v:0;render();toast('تم حفظ فرق الصائغ ✓');return}
+ if(!(v>0))return;if(t.dataset.p)S.g24=v;if(t.dataset.r)S.rates[t.dataset.r]=v;if(t.dataset.c)S.cp[t.dataset.c]=v;markP();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!b.closest('#ov'))go(b.dataset.k)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
+$('back').onclick=()=>go(cur?'assets':'');
+$('gear').onclick=()=>go('more');$('rep').onclick=()=>go('reports');
+$('bell').onclick=()=>{const n=notes();$('nts').innerHTML=n.length?n.map(([t,h])=>`<div class="nt"><span>${esc(t)}</span><button class="btn" data-g="${h}">فتح</button></div>`).join(''):'<div class="muted">لا توجد تنبيهات. كل شيء محدّث ✓</div>';$('ov2').classList.add('on')};
+$('nts').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('ov2').classList.remove('on');go(b.dataset.g)}});
+$('addb').onclick=()=>openForm(null);
+$('base').onchange=e=>{S.base=e.target.value;render()};
+$('hidec').onchange=e=>{S.hide=e.target.checked;render()};
+$('eye').onclick=()=>{S.hide=!S.hide;render()};
+$('zkorn').onchange=e=>{S.zkorn=e.target.checked;render()};
+$('clr').onclick=()=>{S={...SAMPLE(),demo:false,items:{gold:[],land:[],cash:[],crypto:[]},cp:{},hist:[]};render();toast('ابدأ بإضافة ما تملك')};
+$('bkc').onclick=async()=>{const t=JSON.stringify(S);$('bk').value=t;try{await navigator.clipboard.writeText(t);$('bkmsg').textContent='تم النسخ ✓ احفظه في مكان آمن.'}catch(e){$('bk').select();$('bkmsg').textContent='حدّد النص في المربع وانسخه يدوياً.'}};
+$('bkr').onclick=()=>{try{const o=JSON.parse($('bk').value);if(!o.items)throw 0;S=o;S.demo=false;render();$('bkmsg').textContent='تم الاسترجاع ✓'}catch(e){$('bkmsg').textContent='النص غير صالح.'}};
+$('live').onclick=async()=>{$('livemsg').textContent='جارٍ جلب الأسعار…';
+ try{const fx=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();const ils=fx.rates.ILS;S.rates={ILS:1,USD:ils,JOD:ils/fx.rates.JOD,EUR:ils/fx.rates.EUR};
+  const syms=[...new Set(S.items.crypto.map(i=>i.sym))].filter(s=>GECKO[s]);const ids=['pax-gold',...syms.map(s=>GECKO[s])].join(',');
+  const cg=await (await fetch('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids='+ids)).json();
+  S.g24=+(cg['pax-gold'].usd/31.1035*ils).toFixed(1);syms.forEach(s=>{if(cg[GECKO[s]])S.cp[s]=cg[GECKO[s]].usd});
+  markP();render();$('livemsg').textContent='تم تحديث الذهب والعملات وأسعار الصرف ✓'}
+ catch(e){$('livemsg').textContent='التحديث التلقائي لا يعمل في هذه المعاينة؛ سيعمل بعد تحويل التطبيق إلى APK. أدخل الأسعار يدوياً من داخل كل قسم.'}};
+const ro1=new ResizeObserver(drawRing);ro1.observe($('dn'));const ro2=new ResizeObserver(()=>{if(pg==='reports')drawHist()});ro2.observe($('hist'));
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
