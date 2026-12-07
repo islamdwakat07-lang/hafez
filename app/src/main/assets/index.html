@@ -132,6 +132,11 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 .bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px}
 .zk{font:800 34px Cairo;color:var(--gold2)}
+.zh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.zh img{width:42px;height:42px}.zh h2{flex:1;margin:0}
+.zi{padding:10px 0;border-bottom:1px dashed rgba(226,182,77,.25)}.zi:last-child{border:0}
+.zi .t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:4px}
+.p-ok{background:rgba(69,216,115,.15);color:var(--up)}.p-wait{background:rgba(226,182,77,.15);color:var(--gold2)}.p-no{background:rgba(255,255,255,.08);color:var(--mut)}
 .ast{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px;border-radius:18px;margin-bottom:10px;background:linear-gradient(160deg,#10301f,#0a1d13)}
 .ast .ci{width:54px;height:54px;flex:none}
 .ast div{flex:1}.ast>svg{width:18px;height:18px;flex:none}
@@ -142,9 +147,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 </section>
 <section class="page" id="passets"><div id="alist"></div></section>
 <section class="page" id="pzakat">
-  <div class="box gb"><h2>زكاة ممتلكاتك</h2><div class="muted" id="zkinfo"></div><div class="zk n" id="zk">—</div><div class="muted" id="zkst"></div></div>
-  <div class="box gb"><h2>تفاصيل المال الخاضع للزكاة</h2><div id="zrows"></div><label class="chk"><input type="checkbox" id="zkorn"> احتساب ذهب الزينة ضمن الزكاة</label></div>
-  <div class="box gb"><h2>ملاحظات</h2><div class="muted">حساب تقريبي: النصاب 85 غرام ذهب عيار 24 على السعر العالمي، والنسبة 2.5٪ بعد مرور الحول. الأراضي تدخل فقط إذا كانت للتجارة. للحالات الخاصة اسأل أهل العلم.</div></div>
+  <div class="box gb"><h2>زكاة ممتلكاتك الآن</h2><div class="zk n" id="zk">—</div><div class="muted" id="zkst"></div><div id="zsum" style="margin-top:10px"></div></div>
+  <div id="zcats"></div>
+  <div class="box gb"><label class="chk"><input type="checkbox" id="zkorn"> احتساب ذهب الزينة ضمن الزكاة</label><div class="muted">الحول سنة هجرية (354 يوماً) تبدأ من تاريخ امتلاك كل صنف. النصاب 85 غرام ذهب عيار 24 على السعر العالمي، والنسبة 2.5٪. الأراضي تدخل فقط إذا كانت للتجارة. الصنف بلا تاريخ يُعتبر حال عليه الحول؛ أضف تاريخه للدقة. حساب تقريبي، وللحالات الخاصة اسأل أهل العلم.</div></div>
 </section>
 <section class="page" id="pplaces"><div id="plist"></div></section>
 <section class="page" id="preports">
@@ -207,7 +212,7 @@ const CIBG={land:'transparent',gold:'transparent',cash:'transparent',crypto:'tra
 const CATS={
 land:{t:'الأراضي والعقارات',hex:'#45c46a',f:[['name','اسم الأرض / العقار','text','w'],['loc','البلد/الموقع','text'],['area','المساحة (م²)','num'],['hawd','الحوض','text'],['parcel','القطعة','text'],['buy','سعر الشراء','num'],['now','قيمتها اليوم (تقديرك)','num'],['cur','العملة','sel',null,CURS],['date','تاريخ الشراء','date'],['trade','للتجارة (تدخل في الزكاة)','chk','w'],['note','ملاحظة','text','w']]},
 gold:{t:'الذهب',hex:'#f0b93a',f:[['name','الوصف (أساور، ليرة، سبيكة…)','text','w'],['karat','العيار','sel',null,[['24','24'],['22','22'],['21','21'],['18','18']]],['grams','الوزن (غرام)','num'],['buy','السعر الذي دفعته','num'],['cur','العملة','sel',null,CURS],['date','تاريخ الشراء','date'],['orn','للزينة (يُلبس)','chk'],['note','ملاحظة','text','w']]},
-cash:{t:'الكاش والسيولة',hex:'#9a6bff',f:[['name','أين هو؟ (البيت، البنك…)','text','w'],['amount','المبلغ','num'],['cur','العملة','sel',null,CURS],['brate','سعر الصرف عند الشراء بالشيكل (اختياري)','num','w'],['note','ملاحظة','text','w']]},
+cash:{t:'الكاش والسيولة',hex:'#9a6bff',f:[['name','أين هو؟ (البيت، البنك…)','text','w'],['amount','المبلغ','num'],['cur','العملة','sel',null,CURS],['brate','سعر الصرف عند الشراء بالشيكل (اختياري)','num','w'],['date','تاريخ امتلاك المبلغ (لحساب الحول)','date','w'],['note','ملاحظة','text','w']]},
 crypto:{t:'العملات الرقمية',hex:'#2f7bf0',f:[['sym','رمز العملة (BTC, ETH…)','text'],['amount','الكمية','num'],['bp','سعر الشراء للوحدة ($)','num'],['date','تاريخ الشراء','date'],['note','ملاحظة','text','w']]}};
 const ORDER=['land','gold','cash','crypto'];
 const GECKO={BTC:'bitcoin',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',XRP:'ripple',ADA:'cardano',DOGE:'dogecoin',USDT:'tether',TON:'the-open-network',TRX:'tron',AVAX:'avalanche-2',DOT:'polkadot',LTC:'litecoin',SHIB:'shiba-inu',LINK:'chainlink'};
@@ -264,11 +269,28 @@ function renderHome(){const T=all();
  $('leg').innerHTML=ORDER.map(k=>`<span><i style="background:${CATS[k].hex}"></i>${CATS[k].t}</span>`).join('');
  $('cats').innerHTML=ORDER.map(k=>{const t=tot(k),n=S.items[k].length;return `<button class="cat gb" data-k="${k}"><img class="ph" src="${k}.jpg" alt=""><span class="ci" style="background:${CIBG[k]}">${ICONS[k]}</span><b>${CATS[k].t}</b><span class="v n">${fmt(t.val)}</span><span class="s">${n?plH(t.val,t.cost):'اضغط لإضافة أصل جديد'}</span><span class="ar">${ARW}</span></button>`}).join('');
  $('demo').hidden=!S.demo;$('eye').textContent=S.hide?'🙈':'👁';drawRing()}
-function renderZakat(){const gi=S.items.gold.filter(i=>S.zkorn||!i.orn);const g=gi.reduce((a,i)=>a+calc('gold',i).val,0),c=tot('cash').val,cr=tot('crypto').val,l=S.items.land.filter(i=>i.trade).reduce((a,i)=>a+calc('land',i).val,0),z=g+c+cr+l,nis=85*S.g24;
- $('zkorn').checked=!!S.zkorn;
- $('zkinfo').innerHTML=`المال الخاضع للزكاة: <span class="n">${fmt(z)}</span> — النصاب: <span class="n">${fmt(nis)}</span>`;
- $('zk').textContent=z>=nis?fmt(z*0.025):'لم يبلغ النصاب';$('zkst').textContent=z>=nis?'مقدار الزكاة (2.5٪)':'لا زكاة عليك حالياً';
- $('zrows').innerHTML=[['الذهب'+(S.zkorn?'':' (بدون الزينة)'),g],['الكاش والسيولة',c],['العملات الرقمية',cr],['أراضٍ للتجارة',l]].map(([a,v])=>`<div class="row"><span>${a}</span><b class="n">${fmt(v)}</b></div>`).join('')}
+const HAWL=354,DAY=864e5;
+const pdate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hijri=d=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}};
+function zItems(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ return ORDER.map(k=>({k,list:S.items[k].map(it=>{const v=calc(k,it).val,d=pdate(it.date);let st,left=0,due=null;
+  if(k==='land'&&!it.trade)st='no';else if(k==='gold'&&it.orn&&!S.zkorn)st='orn';
+  else if(!d)st='nod';else{due=new Date(d.getTime()+HAWL*DAY);left=Math.ceil((due-t0)/DAY);st=left<=0?'ok':'wait'}
+  return{it,v,st,left,due,name:it.name||it.sym||CATS[k].t}})}))}
+function renderZakat(){const Z=zItems(),nis=85*S.g24;$('zkorn').checked=!!S.zkorn;
+ const flat=Z.flatMap(c=>c.list),inc=flat.filter(x=>x.st!=='no'&&x.st!=='orn'),totZ=inc.reduce((a,x)=>a+x.v,0),reach=totZ>=nis;
+ const passed=inc.filter(x=>x.st==='ok'||x.st==='nod'),waiting=inc.filter(x=>x.st==='wait');
+ const pv=passed.reduce((a,x)=>a+x.v,0),wv=waiting.reduce((a,x)=>a+x.v,0),zNow=reach?pv*0.025:0;
+ $('zk').textContent=reach?fmt(zNow):'لم يبلغ النصاب';
+ $('zkst').innerHTML=reach?'زكاة ما حال عليه الحول (2.5٪)':`مجموع مالك الخاضع للزكاة <span class="n">${fmt(totZ)}</span> أقل من النصاب <span class="n">${fmt(nis)}</span>`;
+ const nx=waiting.slice().sort((a,b)=>a.left-b.left)[0];
+ $('zsum').innerHTML=`<div class="row"><span>النصاب (85 غ عيار 24)</span><b class="n">${fmt(nis)}</b></div><div class="row"><span>المال الخاضع للزكاة</span><b class="n">${fmt(totZ)}</b></div><div class="row"><span class="up">✓ حال عليه الحول</span><b class="n">${fmt(pv)}</b></div><div class="row"><span style="color:var(--gold2)">⏳ لم يحل عليه الحول</span><b class="n">${fmt(wv)}</b></div>${nx?`<div class="row"><span>أقرب حول قادم</span><span style="text-align:end">${esc(nx.name)} بعد <b class="n">${nx.left}</b> يوماً<br><span class="muted">${dstr(nx.due)} · ${hijri(nx.due)} · زكاته ${fmt(nx.v*0.025)}</span></span></div>`:''}`;
+ $('zcats').innerHTML=Z.map(c=>{if(!c.list.length)return '';const cz=reach?c.list.filter(x=>x.st==='ok'||x.st==='nod').reduce((a,x)=>a+x.v*0.025,0):0;
+  return `<div class="box gb"><div class="zh">${ICONS[c.k]}<h2>${CATS[c.k].t}</h2><div style="text-align:end"><span class="muted">زكاته الآن</span><br><b class="n" style="color:var(--gold2)">${fmt(cz)}</b></div></div>${c.list.map(x=>{
+   const pill={ok:'<span class="pill p-ok">✓ حال عليه الحول</span>',nod:'<span class="pill p-ok">✓ بلا تاريخ — اعتُبر حال عليه الحول</span>',wait:`<span class="pill p-wait">⏳ باقٍ ${x.left} يوماً</span>`,no:'<span class="pill p-no">لا زكاة — ليست للتجارة</span>',orn:'<span class="pill p-no">لا زكاة — ذهب زينة</span>'}[x.st];
+   const zl=(x.st==='ok'||x.st==='nod')?(reach?fmt(x.v*0.025):'دون النصاب'):(x.st==='wait'?'لاحقاً: '+fmt(x.v*0.025):'—');
+   return `<div class="zi"><div class="t"><b>${esc(x.name)}</b><span class="n">${fmt(x.v)}</span></div><div class="t"><span>${pill}</span><span class="n" style="color:var(--gold2);font-weight:700">${zl}</span></div>${x.due?`<div class="muted">امتلكته ${esc(x.it.date)} · يحول عليه ${dstr(x.due)} (${hijri(x.due)})</div>`:''}</div>`}).join('')}</div>`}).join('')||'<div class="box gb muted">لا توجد ممتلكات بعد.</div>'}
 function renderAssets(){const T=all().val||1;$('alist').innerHTML=ORDER.map(k=>{const t=tot(k);return `<button class="ast gb" data-k="${k}"><span class="ci" style="background:${CIBG[k]}">${ICONS[k]}</span><div><b style="font:800 17px Cairo">${CATS[k].t}</b> <span class="muted">(${S.items[k].length})</span><div class="n" style="font:800 18px Cairo">${fmt(t.val)}</div><div style="font-size:14px">${S.items[k].length?plH(t.val,t.cost):''}</div><div class="bar"><i style="width:${(t.val/T*100).toFixed(1)}%;background:${CATS[k].hex}"></i></div></div>${ARW}</button>`}).join('')}
 function renderPlaces(){const L=S.items.land;if(!L.length){$('plist').innerHTML=`<div class="empty">لا توجد أراضٍ بعد.<br><button class="gbtn" data-k="land" style="margin-top:12px">إضافة أرض</button></div>`;return}
  const g={};L.forEach(i=>(g[i.loc||'بدون موقع']??=[]).push(i));
